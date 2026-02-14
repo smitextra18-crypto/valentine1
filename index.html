@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Radha ❤️</title>
+
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(#ffd6e7,#fff);text-align:center;}
+
+.container{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;}
+
+.hero{width:90%;max-width:420px;border-radius:25px;box-shadow:0 25px 60px rgba(255,0,120,0.35);}
+.title{margin-top:25px;font-size:28px;color:#c9184a;}
+
+button{margin-top:25px;padding:16px 30px;border:none;border-radius:40px;background:#ff4d6d;color:white;font-size:18px;}
+
+#timeline{display:none;padding:40px 0;}
+
+.path{position:relative;height:700px;max-width:400px;margin:auto;}
+.path:before{content:"";position:absolute;left:50%;width:6px;height:100%;background:pink;transform:translateX(-50%);}
+
+.node{position:absolute;transform:translateX(-50%);cursor:pointer;}
+.node:nth-child(1){top:0;left:45%;}
+.node:nth-child(2){top:180px;left:65%;}
+.node:nth-child(3){top:360px;left:40%;}
+.node:nth-child(4){top:540px;left:60%;}
+
+.flower{font-size:48px;}
+.year{background:white;padding:12px 25px;border-radius:40px;margin-top:10px;}
+
+.slideWrap{position:relative;max-width:420px;margin:auto;}
+.swiper{display:flex;transition:.4s;}
+.slide{min-width:100%;}
+.slide img{width:90%;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.3);}
+
+.arrow{
+position:absolute;top:50%;transform:translateY(-50%);
+background:white;border-radius:50%;width:40px;height:40px;
+display:flex;align-items:center;justify-content:center;font-size:22px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);cursor:pointer;
+}
+.left{left:-10px;}
+.right{right:-10px;}
+
+#letter{display:none;padding:40px 20px;max-width:520px;margin:auto;color:#c9184a;font-size:20px;line-height:1.7;}
+
+.cursor{display:inline-block;width:2px;height:22px;background:#c9184a;animation:blink 1s infinite;}
+@keyframes blink{50%{opacity:0}}
+
+.heart{position:fixed;font-size:22px;animation:up 5s linear forwards;}
+@keyframes up{to{transform:translateY(-120vh);opacity:0}}
+
+.fire{position:fixed;font-size:28px;animation:boom 1s forwards;}
+@keyframes boom{0%{transform:scale(0)}70%{transform:scale(2)}100%{opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="intro">
+<img src="https://i.imgur.com/C3iXs0x.jpeg" class="hero">
+<div class="title">Happy Valentine’s Day Radha ❤️💖💕</div>
+<button onclick="start()">Enter Our Story 🌸</button>
+</div>
+
+<div id="timeline">
+<div class="path">
+<div class="node" onclick="openYear('y2022')"><div class="flower">🌸</div><div class="year">2022</div></div>
+<div class="node" onclick="openYear('y2023')"><div class="flower">🌹</div><div class="year">2023</div></div>
+<div class="node" onclick="openYear('y2024')"><div class="flower">💐</div><div class="year">2024</div></div>
+<div class="node" onclick="openYear('y2025')"><div class="flower">🌷</div><div class="year">2025</div></div>
+</div>
+</div>
+
+<div id="gallery"></div>
+
+<div id="letter">
+<h2>💌 For You</h2>
+<p id="text"></p>
+</div>
+
+<script>
+
+const data={
+y2022:["4XlNTJr","PAsSw10","cfAd1n8","6ZJZ2yS","zQ42iyS","Eu4PZfU","LLFM1av","BdZ7OaZ","CmmqZaz","extUbVN"],
+y2023:["eaIvr9B","Zo5Igx4","ibxEqE9","DWKSL30","U8CWAGw","epIQNBV","5bwKUAp","DYpR97x","SqtRhhQ","S3qJK7R","NjUhEHG","lWuccie","zUuHxfE","Ldzi3QA","q4OutKZ","JBDnzmv","doPyH6X","Wi4Etmt","5sMxaUG","3y1nqdo"],
+y2024:["u1edW53","TA4wnhD","3I4g6kg","3TbT4ot","YcQ1dFY","ZIFgeUC","Ln299z7","9NTeoJJ","e20aBSm","lVRHXtO","nuFqc3a","s2EWaEo","mEGTh6g","xmDUoke","tEsCmRW","FvKeifz","JOWRch4","QV2PjGA","KIcB8Qr","0REuQdI","neqDG6E","zc46ZjV","FqFnrgb","f8vcGOk","tFPO9u9"],
+y2025:["wohRwQj","Ybuc1rL","DJQj2bj","7GmmStD","5UwLW8n","95ZXwV2","XiLjU6u","G2VMh61","XEkleWw","naE9JP5","3uypEQO","TkEdefZ","XQh0j7a","wIWAzMq","1Pnpga3","JKS8rtU","clHHCXc","HGMNF3M","Nfdbe7G","x2HcYJr","gs9queQ","ePBz0l9","6EfNVy9","NK3s23z","btldUbe","FDFdMsT","jvlZnfx","mUwRgHK","0sccn4c","XED9kh7","yJYDWOK","WaViJTW","DdHDdnt","vRogIYG","PYpcQMX"]
+};
+
+let index=0,currentYear=null,swiper;
+
+function start(){
+intro.style.display="none";
+timeline.style.display="block";
+}
+
+function openYear(year){
+timeline.style.display="none";
+currentYear=year;
+index=0;
+
+let slides="";
+data[year].forEach(id=>{
+slides+=`<div class="slide"><img src="https://i.imgur.com/${id}.jpeg"></div>`;
+});
+
+gallery.innerHTML=`
+<h2>${year.replace("y","")} ❤️</h2>
+<div class="slideWrap">
+<div class="arrow left" onclick="prev()">❮</div>
+<div class="swiper" id="sw">${slides}</div>
+<div class="arrow right" onclick="next()">❯</div>
+</div>
+<button onclick="back()">← Back</button>
+`;
+
+swiper=document.getElementById("sw");
+fireworks();
+}
+
+function next(){
+if(index < swiper.children.length-1){
+index++;
+swiper.style.transform=`translateX(-${index*100}%)`;
+}
+else if(currentYear==="y2025"){
+showLetter();
+}
+}
+
+function prev(){
+if(index>0){
+index--;
+swiper.style.transform=`translateX(-${index*100}%)`;
+}
+}
+
+function back(){
+gallery.innerHTML="";
+timeline.style.display="block";
+}
+
+function showLetter(){
+gallery.style.display="none";
+letter.style.display="block";
+type();
+fireworks();
+}
+
+const msg=`From the moment you came into my life, everything felt brighter.
+
+Every laugh, every memory, every second with you became something I treasure.
+
+You didn’t just become someone special to me —
+you became my favorite part of every day.
+
+I’m really grateful it’s you.
+
+Happy Valentine’s Day ❤️`;
+
+function type(){
+let i=0;
+let el=document.getElementById("text");
+el.innerHTML="";
+let cursor=document.createElement("span");
+cursor.className="cursor";
+el.appendChild(cursor);
+
+let int=setInterval(()=>{
+if(i<msg.length){
+cursor.insertAdjacentText("beforebegin",msg[i]);
+i++;
+}else clearInterval(int);
+},35);
+}
+
+/* hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText=["💖","💕","💗"][Math.floor(Math.random()*3)];
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="-20px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},500);
+
+/* fireworks */
+function fireworks(){
+for(let i=0;i<25;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.innerText=["✨","🎆","💥"][Math.floor(Math.random()*3)];
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
